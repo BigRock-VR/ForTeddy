@@ -9,12 +9,12 @@ public class WaveManager : MonoBehaviour
     [SerializeField]public GameObject[] enemyTypes;
     [SerializeField]public Transform[] soldierPositions;
 
-    public uint waveCount = 0;
+    public int waveCount = 0;
     public float waveTimer = 20.0f;
     public bool canSpawnEnemy;
     public float timeBetweenSpawn = 0.0f;
     public float nextTimeToSpawn = 0.0f;
-    public uint waveMaxEnemy = 10;
+    public int waveMaxEnemy = 10;
 
 
     public delegate void EndWave();
@@ -22,13 +22,18 @@ public class WaveManager : MonoBehaviour
 
     private float waveEndTimer;
     private GameObject enemyContainer;
+    [HideInInspector] public GameObject coinsContainer;
 
     void Start()
     {
         waveEndTimer = waveTimer;
         timeBetweenSpawn = Mathf.Abs(waveEndTimer / waveMaxEnemy);
+
         enemyContainer = new GameObject("[EnemyContainer]");
         enemyContainer.transform.parent = transform;
+
+        coinsContainer = new GameObject("[CoinsContainer]");
+        coinsContainer.transform.parent = transform;
 
         Invoke("StartNextWave", 3.0f);
     }
@@ -79,7 +84,6 @@ public class WaveManager : MonoBehaviour
         int randomEnemy = UnityEngine.Random.Range(0, enemyTypes.Length);
         Instantiate(enemyTypes[randomEnemy], spawnPositions[randomSpawnPos].position, Quaternion.identity, enemyContainer.transform);
     }
-
 
 
 }
