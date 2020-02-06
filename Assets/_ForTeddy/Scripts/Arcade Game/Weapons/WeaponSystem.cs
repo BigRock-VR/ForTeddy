@@ -10,7 +10,7 @@ public class WeaponSystem : MonoBehaviour
     [SerializeField] public Weapon[] weapons = new Weapon[MAX_WEAPONS];
     private GameObject[] weaponObjs = new GameObject[MAX_WEAPONS];
 
-    public Transform weaponSpawnPosition;
+    public Transform[] weaponSpawnPositions = new Transform[MAX_WEAPONS];
     public enum eWeapons {DEFAULT, DAKKAGUN, IMPALLINATOR, ATOMIZER, REKTIFIER};
     public eWeapons currSelectedWeapon = eWeapons.DEFAULT;
 
@@ -72,7 +72,7 @@ public class WeaponSystem : MonoBehaviour
         {
             for (int i = 0; i < weapons.Length; i++)
             {
-                weaponObjs[i] = Instantiate(weapons[i].weaponPrefab, weaponSpawnPosition.position, transform.rotation, this.transform);
+                weaponObjs[i] = Instantiate(weapons[i].weaponPrefab, weaponSpawnPositions[i].position, transform.rotation, weaponSpawnPositions[i].transform);
 
                 if (!weapons[i].isDefaultWeapon)
                 {
